@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Работа с MySQL в Python</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .success-box { 
+            background: #e8f5e9; border: 1px solid #4caf50; 
+            padding: 15px; border-radius: 5px; margin-bottom: 20px;
+        }
+        .error-box { 
+            background: #ffebee; border: 1px solid #f44336; 
+            padding: 15px; border-radius: 5px; margin-bottom: 20px;
+        }
+        table { border-collapse: collapse; width: 100%; max-width: 600px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f5f5f5; }
+    </style>
+</head>
+<body>
+
+  
+    
+    </div>
+    {% if users %}
+    <table>
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>age</th>
+            <th>salary</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.age }}</td>
+            <td>{{ user.salary }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>Данных нет.</p>
+    {% endif %}
+</body>
+</html>

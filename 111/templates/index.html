@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; max-width: 600px; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .flash { padding: 10px; margin-bottom: 15px; border-radius: 4px; }
+        a.btn { display: inline-block; padding: 8px 12px; margin: 5px; text-decoration: none; color: rgb(3, 0, 0); background: #f3f5f7; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div>
+        <a href="{{ url_for('delete_task', task='1') }}" class="btn">Задание 1 Удалить id 7</a>
+        <a href="{{ url_for('delete_task', task='2') }}" class="btn">Задание 2 Удалить всех user с возрастом 23 года</a>
+        <a href="{{ url_for('delete_task', task='3') }}" class="btn">Задание 3 Удалить всех у кого id больше 5 и зарплата больше 900</a>
+        <a href="{{ url_for('delete_task', task='4') }}" class="btn">Задание 4 Удалить ВСЕХ</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>id</th><th>name</th><th>age</th><th>salary</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.age }}</td>
+            <td>{{ user.salary }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Таблица пуста</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пользователь</title>
+</head>
+<body>
+    <h1>{% if user %}Редактировать{% else %}Добавить{% endif %}</h1>
+    <form method="post">
+        <p>Имя:<br>
+            <input type="text" name="name" value="{{ user.name if user else '' }}" required>
+        </p>
+        <p>Email:<br>
+            <input type="email" name="email" value="{{ user.email if user else '' }}" required>
+        </p>
+        <p>Возраст:<br>
+            <input type="number" name="age" value="{{ user.age if user else '' }}">
+        </p>
+        <button type="submit">Сохранить</button>
+        <a href="{{ url_for('index') }}">Отмена</a>
+    </form>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "dump_name": "test_users_dump",
+  "created_at": "2026-12-05T12:01:00",
+  "db_name": "test",
+  "table": "users",
+  "rows": [
+    { "id": 1, "name": "user1", "age": 23, "salary": 400 },
+  ]
+}

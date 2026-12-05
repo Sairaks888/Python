@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Подключение к MySQL</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .box { padding: 20px; border-radius: 5px; margin-top: 20px; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; }
+        code { background: #eee; padding: 2px 5px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    
+    {% if 'Успешно' in status %}
+        <div class="box success">
+            <h2>     {{ status }}</h2>
+            <code>{{ connection }}</code>
+        </div>
+    {% else %}
+        <div class="box error">
+            <h2> {{ status }}</h2>
+            <p>Детали ошибки:</p>
+            <code>{{ connection }}</code>
+        </div>
+    {% endif %}
+</body>
+</html>
