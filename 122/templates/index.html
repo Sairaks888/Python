@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Связывание таблиц (Базы данных)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 40px; color: #333; }
+        select { padding: 10px; font-size: 16px; width: 400px; margin-bottom: 20px; border-radius: 5px; }
+        .description { background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 30px; font-size: 16px; }
+        
+        .schema { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+        
+        .table-card { background: white; border: 2px solid #1976d2; border-radius: 8px; overflow: hidden; min-width: 250px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .table-header { background: #1976d2; color: white; padding: 10px 15px; font-weight: bold; font-size: 18px; }
+        .table-body { padding: 0; }
+        .col-row { padding: 10px 15px; border-bottom: 1px solid #eee; font-family: monospace; }
+        .col-row:last-child { border-bottom: none; }
+        .col-row.pk { color: #d32f2f; font-weight: bold; }
+        .col-row.fk { color: #f57c00; font-weight: bold; }
+        
+        .relation-arrow { font-size: 40px; color: #1976d2; align-self: center; }
+    </style>
+</head>
+<body>
+    <h1>Проектирование баз данных (Связи)</h1>
+
+    <form method="get">
+        <select name="task" onchange="this.form.submit()">
+            {% for key, data in tasks.items() %}
+                <option value="{{ key }}" {% if key == selected_task %}selected{% endif %}>
+                    {{ data[0] }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <div class="description">
+        <strong>Логика:</strong> {{ description }}
+    </div>
+
+    <div class="schema">
+        <!-- Таблица-справочник (Города, Моря, Категории) -->
+        <div class="table-card">
+            <div class="table-header">Таблица: {{ table_ref }}</div>
+            <div class="table-body">
+                {% for col in ref_cols %}
+                    <div class="col-row {% if col == 'id' %}pk{% endif %}">
+                        {% if col == 'id' %}🔑 {% endif %}{{ col }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="relation-arrow">⬅️</div>
+
+        <!-- Основная таблица (Товары, Реки, Города) -->
+        <div class="table-card">
+            <div class="table-header">Таблица: {{ table_main }}</div>
+            <div class="table-body">
+                {% for col in main_cols %}
+                    <div class="col-row {% if col == 'id' %}pk{% elif col.endswith('_id') %}fk{% endif %}">
+                        {% if col == 'id' %}🔑 {% elif col.endswith('_id') %}🔗 {% endif %}{{ col }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px; color: #666; font-size: 14px;">
+        <p><strong>Условные обозначения:</strong></p>
+        <p>🔑 <span style="color: #d32f2f;">Primary Key (Первичный ключ)</span> — уникальный идентификатор записи.</p>
+        <p>🔗 <span style="color: #f57c00;">Foreign Key (Внешний ключ)</span> — ссылка на ID из другой таблицы.</p>
+    </div>
+</body>
+</html>

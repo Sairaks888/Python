@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Семейное дерево (Отец и Мать)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 40px; color: #333; }
+        .structure-box { background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .sql-box { font-family: monospace; background: #263238; color: #aed581; padding: 15px; border-radius: 5px; margin-bottom: 20px; white-space: pre-wrap; }
+        table { border-collapse: collapse; width: 100%; max-width: 800px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; font-size: 16px; }
+        th { background-color: #f4f4f4; text-transform: uppercase; letter-spacing: 1px; }
+        tr:nth-child(even) { background-color: #fafafa; }
+        .error { color: #c62828; background: #ffebee; padding: 10px; border: 1px solid red; border-radius: 4px; }
+        code { background: #eee; padding: 2px 5px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Семейное дерево (Несколько связей)</h1>
+
+    <div class="structure-box">
+        <strong>Задание №1 (Структура):</strong> 
+        Одна таблица <code>family_users</code>. В ней два внешних ключа: <code>father_id</code> и <code>mother_id</code>, которые ссылаются на <code>id</code> в этой же таблице. Если данных о родителе нет, поле равно <code>NULL</code>.
+    </div>
+
+    <div class="sql-box">
+        <strong>SQL (Задание №2):</strong><br>
+        {{ query }}
+    </div>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% elif users %}
+        <table>
+            <tr>
+                {% for col in columns %}
+                    <th>{{ col }}</th>
+                {% endfor %}
+            </tr>
+            {% for user in users %}
+            <tr>
+                {% for col in columns %}
+                    <td>{{ user[col] if user[col] else '—' }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Нет данных.</p>
+    {% endif %}
+</body>
+</html>
